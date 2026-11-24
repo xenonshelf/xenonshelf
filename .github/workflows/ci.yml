@@ -83,7 +83,28 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # What's new is the commits since the last release, whose subjects are written for the
+      # people using the app. Changes that never reach the app (CI, tests, the landing page,
+      # dependency bumps, the version commit itself) stay in the full changelog only.
       - name: Create GitHub release notes
-        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && exit 0
+          previous=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          {
+            echo "## What's new"
+            git log --no-merges --reverse --format='- %s' ${previous:+"$previous.."}"$GITHUB_REF_NAME" -- . \
+              ':!.github' ':!docs' ':!e2e' ':!scripts' ':!*.md' ':!package.json' ':!package-lock.json' \
+              ':(glob,exclude)**/*.test.ts'
+            echo
+            echo "## Updating"
+            echo 'On your server: `docker compose pull && docker compose up -d`'
+            if [ -n "$previous" ]; then
+              echo
+              echo "**Full Changelog**: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_REF_NAME"
+            fi
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" --notes-file notes.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
