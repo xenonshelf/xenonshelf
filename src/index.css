@@ -3790,16 +3790,27 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
-/* An ordered game's truck on its way (see TruckIcon): the body takes two small bumps
-   and settles, while a faint dashed road slides back under the wheels. */
+/* An ordered game's truck on its way (see TruckIcon): the body takes two small bumps and
+   settles, while speed lines stream off behind it, one after another. */
 .truck-moving .truck-body {
   animation: truck-bump 1.4s ease-in-out infinite;
 }
 
-.truck-moving .truck-road {
-  stroke-dasharray: 1.5 2.5;
-  opacity: 0.7;
-  animation: truck-road 0.7s linear infinite;
+/* Each line keeps its own time, so together they never fall into a sequence. */
+.truck-moving .truck-speed {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: truck-speed 1s ease-out infinite;
+}
+
+.truck-moving .truck-speed:nth-of-type(1) {
+  animation-duration: 0.75s;
+  animation-delay: -0.4s;
+}
+
+.truck-moving .truck-speed:nth-of-type(3) {
+  animation-duration: 0.65s;
+  animation-delay: -0.2s;
 }
 
 @keyframes truck-bump {
@@ -3817,19 +3828,25 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
-@keyframes truck-road {
-  to {
-    stroke-dashoffset: 4;
+/* A line grows back from the truck's tail, slips away and fades. */
+@keyframes truck-speed {
+  0% {
+    opacity: 0;
+    transform: translateX(0.5px) scaleX(0.2);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-1px) scaleX(1);
   }
 }
 
+/* Standing still, the lines stay drawn behind it. */
 @media (prefers-reduced-motion: reduce) {
-  .truck-moving .truck-body {
+  .truck-moving :is(.truck-body, .truck-speed) {
     animation: none;
-  }
-
-  .truck-moving .truck-road {
-    display: none;
   }
 }
 
