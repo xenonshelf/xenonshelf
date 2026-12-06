@@ -49,8 +49,8 @@ test('adds a game found on IGDB, and takes it back', async ({ page }) => {
   const card = await openCard(page, 'Gears of War');
   await card.getByRole('tab', { name: 'History' }).click();
   await expect(card.getByRole('tabpanel')).toContainText('Added to the collection');
-  await card.getByRole('button', { name: 'Delete' }).click();
-  await card.getByRole('button', { name: 'Really delete?' }).click();
+  await card.getByRole('button', { name: 'delete' }).click();
+  await card.getByRole('button', { name: 'really delete?' }).click();
   await expect(tile(page, 'Gears of War')).toHaveCount(0);
   await expect(page.getByText('Game deleted')).toBeVisible();
   await page.getByRole('button', { name: 'undo' }).click();
