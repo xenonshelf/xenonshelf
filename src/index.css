@@ -633,21 +633,16 @@ button.nxe-field:focus-visible {
   height: auto;
 }
 
-/* PEGI label at the foot, as on European releases. */
+/* PEGI label at the foot, as on European releases (see PegiLabel). */
 .case-spine-pegi {
   flex: none;
   width: 64%;
+  height: auto;
   margin: 0 0 1.8cqw;
-  border-radius: 0.4cqw;
-  box-shadow: 0 0 0 0.25cqw rgb(255 255 255 / 0.85);
 }
 
-.case-spine-pegi svg {
+.pegi-label {
   display: block;
-  fill: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  text-anchor: middle;
 }
 
 .case-spine-title {
@@ -3090,11 +3085,11 @@ a.sheet-row:hover,
   font-size: 15px;
 }
 
-/* Facts from IGDB in the game view (see GameFacts.tsx). The critics' score, the player's
-   own and PEGI are one set of labels: the same size, a number over a small name, glossy
-   like the app's buttons. Dark text on the light colours, white on the deep ones. */
-.facts-score,
-.facts-pegi {
+/* Facts from IGDB in the game view (see GameFacts.tsx). The critics' score and the player's
+   own are one set of labels: the same size, a number over a small name, glossy like the
+   app's buttons. Dark text on the light colours, white on the deep ones. PEGI stands
+   beside them at their height, as its own printed label. */
+.facts-score {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -3108,15 +3103,13 @@ a.sheet-row:hover,
     0 3px 8px -4px rgb(20 30 40 / 0.45);
 }
 
-.facts-score b,
-.facts-pegi b {
+.facts-score b {
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
 }
 
-.facts-score small,
-.facts-pegi small {
+.facts-score small {
   margin-top: 3px;
   font-size: 7.5px;
   font-weight: 700;
@@ -3132,9 +3125,14 @@ a.sheet-row:hover,
 }
 
 .facts-pegi {
-  min-width: 36px;
-  padding: 0 6px;
-  background: #1d2329;
+  display: inline-block;
+  height: 36px;
+  filter: drop-shadow(0 2px 3px rgb(20 30 40 / 0.3));
+}
+
+.facts-pegi .pegi-label {
+  width: auto;
+  height: 100%;
 }
 
 .facts-score-good {
@@ -3163,37 +3161,6 @@ a.sheet-row:hover,
 
 .facts-score-mine b {
   color: #c98500;
-}
-
-/* PEGI in its official colours: green for 3 and 7, orange for 12 and 16, red for 18
-   (the spine's label takes the colours too). */
-.facts-pegi-3,
-.facts-pegi-7 {
-  background: #8dc63f;
-}
-
-.facts-pegi-12,
-.facts-pegi-16 {
-  background: #f7941d;
-}
-
-.facts-pegi-18 {
-  background: #e3141c;
-}
-
-.facts-pegi:is(.facts-pegi-3, .facts-pegi-7) {
-  color: #1d3a00;
-  background: linear-gradient(180deg, #a6d65f, #7cb52c);
-}
-
-.facts-pegi:is(.facts-pegi-12, .facts-pegi-16) {
-  color: #3d1f00;
-  background: linear-gradient(180deg, #ffab45, #ee8510);
-}
-
-.facts-pegi.facts-pegi-18 {
-  background: linear-gradient(180deg, #f2403f, #c40f16);
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
 }
 
 [data-theme='dark'] .facts-score-mine {

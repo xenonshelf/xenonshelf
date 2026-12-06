@@ -3,6 +3,7 @@ import { isBackCompat } from '../lib/backcompat';
 import { useI18n } from '../lib/i18n';
 import type { Game } from '../types';
 import { Button } from './Button';
+import { PegiLabel } from './PegiLabel';
 import { starsText } from './SheetRows';
 
 /** Descriptions longer than this start folded to two lines. */
@@ -109,9 +110,8 @@ export function GameFactList({ game }: { game: Game }) {
             </span>
           )}
           {!!game.pegi && (
-            <span className={`facts-pegi facts-pegi-${game.pegi}`} role="img" aria-label={`${t('facts.pegi')} ${game.pegi}`}>
-              <b>{game.pegi}</b>
-              <small>{t('facts.pegi')}</small>
+            <span className="facts-pegi" role="img" aria-label={`${t('facts.pegi')} ${game.pegi}`}>
+              <PegiLabel age={game.pegi} />
             </span>
           )}
         </div>

@@ -3,6 +3,7 @@ import { coverImage, coverSrc, coverSrcSet } from '../lib/cover';
 import { isDigitalOnly, shelfCopy } from '../lib/games';
 import { useI18n } from '../lib/i18n';
 import type { Game } from '../types';
+import { PegiLabel } from './PegiLabel';
 
 type Props = {
   game: Pick<Game, 'title' | 'coverImageId' | 'coverUrl' | 'coverHasBand' | 'digital' | 'demo' | 'pegi' | 'copies'>;
@@ -85,15 +86,7 @@ function RetailCase({ game, flat, large, className = '', steel }: Props & { stee
               <img src="./brand/spine-logo.png" alt="" draggable={false} className="case-spine-logo" />
             </div>
             <span className="case-spine-title">{game.title}</span>
-            {!!game.pegi && (
-              <span className={`case-spine-pegi facts-pegi-${game.pegi}`} aria-hidden>
-                <svg viewBox="0 0 20 16">
-                  <text x="10" y="12.5">
-                    {game.pegi}
-                  </text>
-                </svg>
-              </span>
-            )}
+            {!!game.pegi && <PegiLabel age={game.pegi} className="case-spine-pegi" />}
           </div>
         </div>
         <div className="case-front">
