@@ -3791,26 +3791,15 @@ input[type='search']::-webkit-search-cancel-button {
 }
 
 /* An ordered game's truck on its way (see TruckIcon): the body takes two small bumps and
-   settles, while speed lines stream off behind it, one after another. */
+   settles, while a dashed road slides back under the wheels. The dashes leave room for
+   their round caps, which add the line's width to each. */
 .truck-moving .truck-body {
   animation: truck-bump 1.4s ease-in-out infinite;
 }
 
-/* Each line keeps its own time, so together they never fall into a sequence. */
-.truck-moving .truck-speed {
-  transform-box: fill-box;
-  transform-origin: right center;
-  animation: truck-speed 1s ease-out infinite;
-}
-
-.truck-moving .truck-speed:nth-of-type(1) {
-  animation-duration: 0.75s;
-  animation-delay: -0.4s;
-}
-
-.truck-moving .truck-speed:nth-of-type(3) {
-  animation-duration: 0.65s;
-  animation-delay: -0.2s;
+.truck-moving .truck-road {
+  stroke-dasharray: 1.5 3.5;
+  animation: truck-road 0.7s linear infinite;
 }
 
 @keyframes truck-bump {
@@ -3828,26 +3817,20 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
-/* A line grows back from the truck's tail, slips away and fades. */
-@keyframes truck-speed {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.3);
-  }
-  15%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-0.75px) scaleX(1);
+/* One dash and gap along per loop, so the road runs on without a jump. */
+@keyframes truck-road {
+  to {
+    stroke-dashoffset: 5;
   }
 }
 
-/* Standing still, the lines stay drawn behind it. */
 @media (prefers-reduced-motion: reduce) {
-  .truck-moving :is(.truck-body, .truck-speed) {
+  .truck-moving .truck-body {
     animation: none;
+  }
+
+  .truck-moving .truck-road {
+    display: none;
   }
 }
 

@@ -101,24 +101,14 @@ export function UploadIcon() {
   );
 }
 
-/** `moving` for a game on its way: the truck, a little smaller and to the right, rocks along
-    with speed lines streaming off behind it (see .truck-moving). */
+/** `moving` for a game on its way: the body rocks over the road running under it (see .truck-moving). */
 export function TruckIcon({ moving = false }: { moving?: boolean }) {
-  const truck = (
-    <>
+  return (
+    <svg {...iconProps} className={moving ? `${iconProps.className} truck-moving` : iconProps.className}>
       <path className="truck-body" d="M2.5 5.5h9v8h-9zM11.5 8.5h3.2l2.8 2.8v2.2h-6" />
       <circle cx="6" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
       <circle cx="14.5" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
-    </>
-  );
-  if (!moving) return <svg {...iconProps}>{truck}</svg>;
-  return (
-    <svg {...iconProps} className={`${iconProps.className} truck-moving`}>
-      <g transform="translate(2.6 0.9) scale(0.87)">{truck}</g>
-      {/* Unequal, as a rush of air is: the middle one longest and boldest. */}
-      <path className="truck-speed" d="M1.5 7.25h2.5" strokeWidth={1.5} />
-      <path className="truck-speed" d="M0.75 10h3.25" strokeWidth={1.75} />
-      <path className="truck-speed" d="M2 12.75h2" strokeWidth={1.4} />
+      {moving && <path className="truck-road" d="M2.5 17.75h15" />}
     </svg>
   );
 }
