@@ -126,6 +126,7 @@ describe('helpers', () => {
       digital: 1,
       wishlist: 2,
       ordered: 0,
+      wanted: 2,
       backCompat: 3,
       forSale: 0,
       lent: 0,

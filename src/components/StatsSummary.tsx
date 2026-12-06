@@ -3,7 +3,7 @@ import type { GameQuery, LibraryStats } from '../lib/games';
 import { useI18n } from '../lib/i18n';
 import { usePopover } from '../lib/popover';
 import type { GameList } from '../types';
-import { CloudIcon, DiscIcon, HourglassIcon, LoanIcon, StarIcon, TagIcon, TrophyIcon, TruckIcon } from './icons';
+import { CloudIcon, DiscIcon, HourglassIcon, LoanIcon, SearchIcon, StarIcon, TagIcon, TrophyIcon, TruckIcon } from './icons';
 
 /** The filters a row of the breakdown stands for. */
 export type StatsFilter = Pick<GameQuery, 'format' | 'playStatus' | 'order'>;
@@ -80,6 +80,8 @@ export function StatsSummary({ total, stats, query, onPick }: Props) {
           <div className="stats-divider" />
           {row(<StarIcon />, lower(t('stats.wishlist')), stats.wishlist, 'wishlist', { order: 'all' })}
           {stats.ordered > 0 && row(<TruckIcon />, lower(t('stats.ordered')), stats.ordered, 'wishlist', { order: 'ordered' })}
+          {/* Only worth a row beside the ordered ones: with none ordered it is the whole wishlist. */}
+          {stats.ordered > 0 && row(<SearchIcon />, t('toolbar.wanted'), stats.wanted, 'wishlist', { order: 'wanted' })}
         </div>
       )}
     </div>

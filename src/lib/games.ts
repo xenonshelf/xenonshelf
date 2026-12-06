@@ -237,6 +237,7 @@ export function libraryStats(games: Game[]) {
     digital: owned.filter((g) => g.digital).length,
     wishlist: games.filter((g) => onList(g, 'wishlist')).length,
     ordered: games.filter((g) => onList(g, 'wishlist') && g.orderedAt).length,
+    wanted: games.filter((g) => onList(g, 'wishlist') && !g.orderedAt).length,
     backCompat: owned.filter(isBackCompat).length,
     forSale: owned.reduce((sum, g) => sum + copiesOf(g).filter((copy) => copy.forSale).length, 0),
     lent: owned.reduce((sum, g) => sum + copiesOf(g).filter((copy) => copy.lentTo).length, 0),
