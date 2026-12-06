@@ -411,7 +411,13 @@ function ImportRowItem({
       />
       <div className="grid h-14 w-10 flex-none place-items-center overflow-hidden rounded bg-slate-300/70 text-[9px] text-slate-500">
         {r.match?.coverImageId ? (
-          <img src={igdbCoverUrl(r.match.coverImageId, 'cover_small')} alt="" loading="lazy" className="size-full object-cover" />
+          <img
+            src={igdbCoverUrl(r.match.coverImageId, 'cover_small')}
+            srcSet={`${igdbCoverUrl(r.match.coverImageId, 'cover_small_2x')} 2x`}
+            alt=""
+            loading="lazy"
+            className="size-full object-cover"
+          />
         ) : (
           '360'
         )}

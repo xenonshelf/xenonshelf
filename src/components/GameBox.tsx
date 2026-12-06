@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { coverSrc } from '../lib/cover';
+import { coverImage, coverSrc, coverSrcSet } from '../lib/cover';
 import { isDigitalOnly, shelfCopy } from '../lib/games';
 import { useI18n } from '../lib/i18n';
 import type { Game } from '../types';
@@ -8,8 +8,15 @@ type Props = {
   game: Pick<Game, 'title' | 'coverImageId' | 'coverUrl' | 'coverHasBand' | 'digital' | 'demo' | 'pegi' | 'copies'>;
   /** Turns the case closer to the viewer, e.g. in the details view. */
   flat?: boolean;
+  /** The one big case of a dialog, which loads its cover larger. */
+  large?: boolean;
   className?: string;
 };
+
+/** How wide a cover is drawn, for picking from its srcset: a shelf case is at most the size
+    slider's 260 px (under half the screen on a phone, so even a 3× screen takes the 528 px file), the big one in a dialog about 320 px. */
+const SIZES = '(max-width: 639px) 45vw, 260px';
+const LARGE_SIZES = '(max-width: 639px) 192px, 320px';
 
 /** Hue from the title so placeholder covers differ but stay stable. */
 function titleHue(title: string) {
@@ -18,8 +25,11 @@ function titleHue(title: string) {
   return h;
 }
 
-function CoverArt({ title, src }: { title: string; src?: string }) {
-  if (src) return <img src={src} alt={title} loading="lazy" draggable={false} />;
+function CoverArt({ game, large }: { game: Props['game']; large?: boolean }) {
+  const { title } = game;
+  const src = coverSrc(game);
+  if (src)
+    return <img src={src} srcSet={coverSrcSet(game)} sizes={large ? LARGE_SIZES : SIZES} alt={title} loading="lazy" draggable={false} />;
   const hue = titleHue(title);
   return (
     <div
@@ -36,14 +46,14 @@ function CoverArt({ title, src }: { title: string; src?: string }) {
 /** Every game on disc renders as a 3D retail case, SteelBook editions in brushed metal; one
     owned only digitally, which has no case, as a flat card. With several copies, the first one
     is shown. */
-export function GameBox({ game, flat, className = '' }: Props) {
-  if (isDigitalOnly(game)) return <DigitalCard game={game} flat={flat} className={className} />;
-  return <RetailCase game={game} flat={flat} className={className} steel={!!shelfCopy(game).steelbook} />;
+export function GameBox({ game, flat, large, className = '' }: Props) {
+  if (isDigitalOnly(game)) return <DigitalCard game={game} flat={flat} large={large} className={className} />;
+  return <RetailCase game={game} flat={flat} large={large} className={className} steel={!!shelfCopy(game).steelbook} />;
 }
 
 /** A game bought as a download: just its art on a card, under a flat blue band that says it
     is digital, as the console's store marked its download titles. It turns and lifts like a case. */
-function DigitalCard({ game, flat, className = '' }: Props) {
+function DigitalCard({ game, flat, large, className = '' }: Props) {
   const { t } = useI18n();
   return (
     <div className={`case-scene relative ${className}`}>
@@ -51,7 +61,7 @@ function DigitalCard({ game, flat, className = '' }: Props) {
         <div className="case-insert">
           <div className="digital-card-band">{t('game.digital')}</div>
           <div className="case-art">
-            <CoverArt title={game.title} src={coverSrc(game)} />
+            <CoverArt game={game} large={large} />
           </div>
         </div>
       </div>
@@ -61,14 +71,14 @@ function DigitalCard({ game, flat, className = '' }: Props) {
 }
 
 /** A SteelBook has no printed header: the art runs edge to edge on a metal shell. */
-function RetailCase({ game, flat, className = '', steel }: Props & { steel: boolean }) {
+function RetailCase({ game, flat, large, className = '', steel }: Props & { steel: boolean }) {
   const src = coverSrc(game);
   const showBand = !steel && !(src && game.coverHasBand);
   return (
     <div className={`case-scene relative ${className}`}>
       <div className={`case ${steel ? 'case-steel' : ''} ${flat ? 'case-flat' : ''}`}>
         <div className="case-spine">
-          <div className="case-spine-insert" style={src ? ({ '--cover': `url("${src}")` } as CSSProperties) : undefined}>
+          <div className="case-spine-insert" style={src ? ({ '--cover': coverImage(game) } as CSSProperties) : undefined}>
             {/* Laid out like a real spine: the console logo on top, the title running
                 down it, the age rating at the foot. */}
             <div className="case-spine-band">
@@ -94,7 +104,7 @@ function RetailCase({ game, flat, className = '', steel }: Props & { steel: bool
               </div>
             )}
             <div className="case-art">
-              <CoverArt title={game.title} src={src} />
+              <CoverArt game={game} large={large} />
             </div>
           </div>
         </div>

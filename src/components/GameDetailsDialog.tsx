@@ -191,7 +191,7 @@ function Details({ game, onOpen, onFilter }: Pick<Props, 'game' | 'onOpen' | 'on
 
       {/* Facts sit under the case; on a phone, where the case heads the page, they follow the title instead. */}
       <div className="flex min-w-0 flex-col gap-6">
-        <GameBox game={game} flat className="case-spin-in mx-auto w-48 self-start text-[15px] sm:w-full" />
+        <GameBox game={game} flat large className="case-spin-in mx-auto w-48 self-start text-[15px] sm:w-full" />
         <div className="hidden sm:block">
           <GameFactList game={game} />
         </div>

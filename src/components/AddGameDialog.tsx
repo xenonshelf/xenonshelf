@@ -233,7 +233,7 @@ function PickedGame({
       <CloseButton className="absolute top-4 right-4" />
 
       <div className="flex min-w-0 flex-col gap-6">
-        <GameBox game={preview} flat className="case-spin-in mx-auto w-48 self-start text-[15px] sm:w-full" />
+        <GameBox game={preview} flat large className="case-spin-in mx-auto w-48 self-start text-[15px] sm:w-full" />
         <div className="hidden sm:block">
           <GameFactList game={preview} />
         </div>
