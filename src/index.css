@@ -3832,14 +3832,15 @@ input[type='search']::-webkit-search-cancel-button {
 @keyframes truck-speed {
   0% {
     opacity: 0;
-    transform: translateX(0.5px) scaleX(0.2);
+    transform: scaleX(0.3);
   }
-  25% {
+  15%,
+  70% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translateX(-1px) scaleX(1);
+    transform: translateX(-0.75px) scaleX(1);
   }
 }
 

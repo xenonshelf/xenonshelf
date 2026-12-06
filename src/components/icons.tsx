@@ -116,9 +116,9 @@ export function TruckIcon({ moving = false }: { moving?: boolean }) {
     <svg {...iconProps} className={`${iconProps.className} truck-moving`}>
       <g transform="translate(2.6 0.9) scale(0.87)">{truck}</g>
       {/* Unequal, as a rush of air is: the middle one longest and boldest. */}
-      <path className="truck-speed" d="M2 7.25h1.75" strokeWidth={1.1} />
-      <path className="truck-speed" d="M0.75 10h3" strokeWidth={1.4} />
-      <path className="truck-speed" d="M2.5 12.75h1.25" strokeWidth={1} />
+      <path className="truck-speed" d="M1.5 7.25h2.5" strokeWidth={1.5} />
+      <path className="truck-speed" d="M0.75 10h3.25" strokeWidth={1.75} />
+      <path className="truck-speed" d="M2 12.75h2" strokeWidth={1.4} />
     </svg>
   );
 }
