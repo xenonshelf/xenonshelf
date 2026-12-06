@@ -85,8 +85,8 @@ export function GameFactList({ game }: { game: Game }) {
   return (
     <div className="facts">
       {badges && (
-        <div className="flex flex-wrap items-center gap-3">
-          {/* The scores, a number over its name, then the PEGI label. */}
+        <div className="flex flex-wrap items-center gap-4">
+          {/* The scores, a number over its name, then past a rule the PEGI label at their height. */}
           {game.rating !== undefined && (
             <span
               className={`facts-score ${ratingTone(game.rating)}`}
