@@ -3086,42 +3086,27 @@ a.sheet-row:hover,
 }
 
 /* Facts from IGDB in the game view (see GameFacts.tsx). The critics' score and the player's
-   own are one set of labels: the same size, a number over a small name, glossy like the
-   app's buttons. Dark text on the light colours, white on the deep ones. PEGI stands
-   beside them at their height, as its own printed label. */
+   own are bare type beside the PEGI label: the number large, in the colour of how it scores,
+   with its name small beneath. */
 .facts-score {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 36px;
-  border-radius: 8px;
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    inset 0 0 0 1px rgb(0 0 0 / 0.14),
-    0 3px 8px -4px rgb(20 30 40 / 0.45);
+  color: #1f272e;
 }
 
 .facts-score b {
-  font-size: 16px;
+  font-size: 26px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .facts-score small {
-  margin-top: 3px;
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  margin-top: 2px;
+  font-size: 10px;
   line-height: 1;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
-.facts-score {
-  min-width: 40px;
-  padding: 0 7px;
+  opacity: 0.6;
 }
 
 .facts-pegi {
@@ -3135,44 +3120,38 @@ a.sheet-row:hover,
   height: 100%;
 }
 
-.facts-score-good {
-  background: linear-gradient(180deg, #5cb81f, #2f7f07);
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
+/* In PEGI's own green, orange and red; the player's own in the gold of a star. */
+.facts-score-good b {
+  color: #4f9a0a;
 }
 
-.facts-score-mixed {
-  color: #3d2800;
-  background: linear-gradient(180deg, #ffd860, #f2ae1a);
+.facts-score-mixed b {
+  color: #e59400;
 }
 
-.facts-score-bad {
-  background: linear-gradient(180deg, #e9554f, #b8261f);
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
-}
-
-/* The player's own score: white like a sheet row, the number in the gold of a star. */
-.facts-score-mine {
-  color: #1f272e;
-  background: linear-gradient(180deg, #ffffff, #eef1f4);
-  box-shadow:
-    inset 0 0 0 1px #d5dbe1,
-    0 3px 8px -4px rgb(20 30 40 / 0.35);
+.facts-score-bad b {
+  color: #d70f1d;
 }
 
 .facts-score-mine b {
   color: #c98500;
 }
 
-[data-theme='dark'] .facts-score-mine {
+[data-theme='dark'] .facts-score {
   color: #eef2f5;
-  background: linear-gradient(180deg, #2c333a, #232930);
-  box-shadow:
-    inset 0 0 0 1px #3d464f,
-    0 3px 8px -4px rgb(0 0 0 / 0.6);
 }
 
+[data-theme='dark'] .facts-score-good b {
+  color: #8fd14f;
+}
+
+[data-theme='dark'] .facts-score-mixed b,
 [data-theme='dark'] .facts-score-mine b {
   color: #ffc933;
+}
+
+[data-theme='dark'] .facts-score-bad b {
+  color: #ff5a5f;
 }
 
 /* ---------- Search fields ----------
