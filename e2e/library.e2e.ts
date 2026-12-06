@@ -34,10 +34,14 @@ test('adds a game found on IGDB, and takes it back', async ({ page }) => {
   await dialog.getByRole('searchbox').fill('gears');
   await dialog.getByRole('button', { name: /Gears of War/ }).click();
   await expect(dialog.getByRole('definition').filter({ hasText: 'Epic Games' })).toBeVisible();
-  await dialog.getByRole('button', { name: 'Add to library' }).click();
-  await dialog.getByRole('button', { name: 'Add to collection' }).click();
+  await dialog.getByRole('button', { name: 'add to library' }).click();
+  await dialog.getByRole('button', { name: 'add to collection' }).click();
 
   await expect(page.getByText('Added to your collection')).toBeVisible();
+  // The dialog stays open for the next game, back at an empty search.
+  await expect(dialog.getByRole('searchbox')).toBeFocused();
+  await expect(dialog.getByRole('searchbox')).toHaveValue('');
+  await page.keyboard.press('Escape');
   await expect(channel(page, 'Collection')).toContainText('4');
   await page.reload();
   await expect(tile(page, 'Gears of War')).toBeVisible();
@@ -49,7 +53,7 @@ test('adds a game found on IGDB, and takes it back', async ({ page }) => {
   await card.getByRole('button', { name: 'Really delete?' }).click();
   await expect(tile(page, 'Gears of War')).toHaveCount(0);
   await expect(page.getByText('Game deleted')).toBeVisible();
-  await page.getByRole('button', { name: 'Undo' }).click();
+  await page.getByRole('button', { name: 'undo' }).click();
   await expect(tile(page, 'Gears of War')).toBeVisible();
 });
 
@@ -99,8 +103,8 @@ test('imports a list by title when IGDB is not set up', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Add game' });
   await dialog.getByRole('button', { name: /Import a list/ }).click();
   await dialog.getByRole('textbox').fill('Fable II\nBioShock');
-  await dialog.getByRole('button', { name: /^Look up on IGDB/ }).click();
-  await dialog.getByRole('button', { name: /^Add to library/ }).click();
+  await dialog.getByRole('button', { name: /^look up on IGDB/ }).click();
+  await dialog.getByRole('button', { name: /^add to library/ }).click();
 
   await expect(channel(page, 'Collection')).toContainText('5');
   await page.reload();

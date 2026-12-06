@@ -8,7 +8,7 @@ import { LISTS, type Game, type GameList, type IgdbDetails, type IgdbSearchResul
 import { Button } from './Button';
 import { ClearSearch } from './ClearSearch';
 import { CopyOptions, type CopyFields } from './CopyOptions';
-import { CloseButton, Dialog, useDialogClose } from './Dialog';
+import { CloseButton, Dialog } from './Dialog';
 import { GameBox } from './GameBox';
 import { GameFactList, GameSummary, GameSummarySkeleton } from './GameFacts';
 import { ImportGames } from './ImportGames';
@@ -42,7 +42,8 @@ export function AddGameDialog({ defaultList, onClose }: Props) {
 }
 
 /** Three steps: search by title, look the chosen game over, then say where it goes
-    and what copy it is. Going back from the game keeps the search as it was. */
+    and what copy it is. Going back from the game keeps the search as it was; adding it
+    starts a new search, so several games go in one after another, to the list last chosen. */
 function AddGameFlow({ defaultList }: { defaultList: GameList }) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
@@ -51,6 +52,14 @@ function AddGameFlow({ defaultList }: { defaultList: GameList }) {
   const [searchError, setSearchError] = useState<ApiError | null>(null);
   const [picked, setPicked] = useState<Candidate | null>(null);
   const [importing, setImporting] = useState(false);
+  const [list, setList] = useState<GameList>(defaultList);
+
+  const searchAgain = (addedTo?: GameList) => {
+    if (addedTo) setList(addedTo);
+    setPicked(null);
+    setQuery('');
+    setResults([]);
+  };
 
   const q = query.trim();
   const shown = q.length < 2 ? [] : results;
@@ -78,8 +87,8 @@ function AddGameFlow({ defaultList }: { defaultList: GameList }) {
     };
   }, [q]);
 
-  if (picked) return <PickedGame candidate={picked} defaultList={defaultList} onBack={() => setPicked(null)} />;
-  if (importing) return <ImportGames defaultList={defaultList} onBack={() => setImporting(false)} />;
+  if (picked) return <PickedGame candidate={picked} defaultList={list} onBack={() => setPicked(null)} onAdded={searchAgain} />;
+  if (importing) return <ImportGames defaultList={list} onBack={() => setImporting(false)} />;
 
   const title = query.trim();
   return (
@@ -144,10 +153,20 @@ function AddGameFlow({ defaultList }: { defaultList: GameList }) {
 }
 
 /** The chosen game laid out like its card; adding it then asks where it goes and what copy it is. */
-function PickedGame({ candidate, defaultList, onBack }: { candidate: Candidate; defaultList: GameList; onBack: () => void }) {
+function PickedGame({
+  candidate,
+  defaultList,
+  onBack,
+  onAdded,
+}: {
+  candidate: Candidate;
+  defaultList: GameList;
+  onBack: () => void;
+  /** Back to a new search once the game is in, with the list it went to. */
+  onAdded: (list?: GameList) => void;
+}) {
   const { games, addGame, updateGame } = useStore();
   const toast = useToast();
-  const close = useDialogClose();
   const { t, labels, genre } = useI18n();
   // A typed-in title has nothing to look up.
   const [details, setDetails] = useState<IgdbDetails | null>(candidate.igdbId ? null : {});
@@ -184,8 +203,9 @@ function PickedGame({ candidate, defaultList, onBack }: { candidate: Candidate; 
       addedAt: new Date().toISOString(),
     };
     const added = await addGame(game);
-    await close();
-    if (added) toast({ kicker: t(owned ? 'toast.addedOwned' : 'toast.addedWishlist'), title: game.title, undoable: true });
+    if (!added) return setSaving(false);
+    onAdded(list);
+    toast({ kicker: t(owned ? 'toast.addedOwned' : 'toast.addedWishlist'), title: game.title, undoable: true });
   };
 
   /** A game owned, e.g. digitally, put on the wishlist too while a boxed copy is hunted for. */
@@ -193,8 +213,9 @@ function PickedGame({ candidate, defaultList, onBack }: { candidate: Candidate; 
     if (!duplicate) return;
     setSaving(true);
     const changed = await updateGame({ ...duplicate, wanted: true }, { undoable: true });
-    await close();
-    if (changed) toast({ kicker: t('toast.addedWishlist'), title: duplicate.title, undoable: true });
+    if (!changed) return setSaving(false);
+    onAdded();
+    toast({ kicker: t('toast.addedWishlist'), title: duplicate.title, undoable: true });
   };
 
   /** One more copy of a game already in the collection; its details are noted on the card. */
@@ -202,8 +223,9 @@ function PickedGame({ candidate, defaultList, onBack }: { candidate: Candidate; 
     if (!duplicate) return;
     setSaving(true);
     const added = await updateGame(withCopy(duplicate), { undoable: true });
-    await close();
-    if (added) toast({ kicker: t('toast.copyAdded'), title: duplicate.title, undoable: true });
+    if (!added) return setSaving(false);
+    onAdded();
+    toast({ kicker: t('toast.copyAdded'), title: duplicate.title, undoable: true });
   };
 
   return (
