@@ -86,7 +86,12 @@ export function GameFactList({ game }: { game: Game }) {
     <div className="facts">
       {badges && (
         <div className="flex flex-wrap items-center gap-4">
-          {/* The scores, a number over its name, then past a rule the PEGI label at their height. */}
+          {/* The PEGI label, then past a rule the scores at its height, each a number over its name. */}
+          {!!game.pegi && (
+            <span className="facts-pegi" role="img" aria-label={`${t('facts.pegi')} ${game.pegi}`}>
+              <PegiLabel age={game.pegi} />
+            </span>
+          )}
           {game.rating !== undefined && (
             <span
               className={`facts-score ${ratingTone(game.rating)}`}
@@ -107,11 +112,6 @@ export function GameFactList({ game }: { game: Game }) {
             >
               <b>{starsText(game.myRating, lang)}</b>
               <small>{t('rating.badge')}</small>
-            </span>
-          )}
-          {!!game.pegi && (
-            <span className="facts-pegi" role="img" aria-label={`${t('facts.pegi')} ${game.pegi}`}>
-              <PegiLabel age={game.pegi} />
             </span>
           )}
         </div>
