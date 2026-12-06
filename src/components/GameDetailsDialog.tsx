@@ -207,7 +207,7 @@ function Details({ game, onOpen, onFilter }: Pick<Props, 'game' | 'onOpen' | 'on
             <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[15px] text-slate-500">
               {meta.map((m, i) => (
                 <span key={m.label} className="flex items-center gap-2">
-                  {i > 0 && <span className="text-slate-300">·</span>}
+                  {i > 0 && <span aria-hidden>·</span>}
                   <button
                     type="button"
                     data-tip={m.tip}
