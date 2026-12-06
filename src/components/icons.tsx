@@ -101,12 +101,14 @@ export function UploadIcon() {
   );
 }
 
-export function TruckIcon() {
+/** `moving` for a game on its way: the body rocks over the road running under it (see .truck-moving). */
+export function TruckIcon({ moving = false }: { moving?: boolean }) {
   return (
-    <svg {...iconProps}>
-      <path d="M2.5 5.5h9v8h-9zM11.5 8.5h3.2l2.8 2.8v2.2h-6" />
+    <svg {...iconProps} className={moving ? `${iconProps.className} truck-moving` : iconProps.className}>
+      <path className="truck-body" d="M2.5 5.5h9v8h-9zM11.5 8.5h3.2l2.8 2.8v2.2h-6" />
       <circle cx="6" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
       <circle cx="14.5" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
+      {moving && <path className="truck-road" d="M2.5 17.6h15" strokeWidth={1} />}
     </svg>
   );
 }

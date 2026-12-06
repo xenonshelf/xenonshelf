@@ -28,7 +28,7 @@ export function GameMarks({ game }: { game: Game }) {
           ? mark(
               t('game.orderedTitle'),
               <span className="status-icon status-icon-ordered">
-                <TruckIcon />
+                <TruckIcon moving />
               </span>,
             )
           : game.priority && mark(`${t('game.priority')}: ${t(`priority.${game.priority}`)}`, PRIORITY_ICONS[game.priority])}
@@ -40,7 +40,7 @@ export function GameMarks({ game }: { game: Game }) {
           ? mark(
               t('game.orderedTitle'),
               <span className="status-icon status-icon-ordered">
-                <TruckIcon />
+                <TruckIcon moving />
               </span>,
             )
           : mark(t('game.wanted'), <SearchIcon />))}

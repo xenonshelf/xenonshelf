@@ -3823,6 +3823,49 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
+/* An ordered game's truck on its way (see TruckIcon): the body takes two small bumps
+   and settles, while a faint dashed road slides back under the wheels. */
+.truck-moving .truck-body {
+  animation: truck-bump 1.4s ease-in-out infinite;
+}
+
+.truck-moving .truck-road {
+  stroke-dasharray: 1.5 2.5;
+  opacity: 0.45;
+  animation: truck-road 0.7s linear infinite;
+}
+
+@keyframes truck-bump {
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  12% {
+    transform: translateY(-0.6px);
+  }
+  44% {
+    transform: translateY(-0.35px);
+  }
+}
+
+@keyframes truck-road {
+  to {
+    stroke-dashoffset: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truck-moving .truck-body {
+    animation: none;
+  }
+
+  .truck-moving .truck-road {
+    display: none;
+  }
+}
+
 /* ---------- Tooltips (see Tooltips.tsx) ----------
    A small charcoal plate with a pale rim and a pointer, like the dashboard's button
    hints. It shows after a short rest (see Tooltips.tsx) with a quick fade, and fades

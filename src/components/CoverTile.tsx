@@ -45,7 +45,7 @@ export const CoverTile = memo(function CoverTile({ game, onOpen, index = 0 }: Pr
       )}
       {game.orderedAt && (
         <span className="compact-tile-badge" role="img" aria-label={t('game.orderedTitle')} data-tip={t('game.orderedTitle')}>
-          <TruckIcon />
+          <TruckIcon moving />
         </span>
       )}
       <span className="compact-tile-caption">

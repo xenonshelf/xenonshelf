@@ -234,7 +234,7 @@ function Details({ game, onOpen, onFilter }: Pick<Props, 'game' | 'onOpen' | 'on
 
         {wished && game.orderedAt && (
           <div className="notice notice-sky mt-6">
-            <TruckIcon />
+            <TruckIcon moving />
             <span>{rich('game.orderedOn', { date: date(game.orderedAt), gotIt: <b>{t('game.gotIt')}</b> })}</span>
           </div>
         )}
